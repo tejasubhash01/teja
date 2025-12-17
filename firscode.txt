@@ -1,1 +1,5 @@
 hello world !!!
+take inpit from user
+aand add values
+hiii
+hello
