@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Geolocation</title>
+</head>
+<body>
+
+  <h2>Get My Location</h2>
+
+  <button onclick="getLocation()">Get Location</button>
+
+  <p id="output"></p>
+
+  <script>
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+      } else {
+        document.getElementById("output").innerHTML =
+          "Geolocation is not supported by this browser.";
+      }
+    }
+
+    function showPosition(position) {
+      document.getElementById("output").innerHTML =
+        "Latitude: " + position.coords.latitude +
+        "<br>Longitude: " + position.coords.longitude;
+    }
+
+    function showError(error) {
+      document.getElementById("output").innerHTML =
+        "User denied the request.";
+    }
+  </script>
+
+</body>
+</html>
